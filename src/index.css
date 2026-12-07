@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "unbounded", "manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "jetbrains mono", ui-monospace, sfmono-regular, monospace;
+
+  --color-ink: #0a0a0a;
+  --color-paper: #f2f2ef;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-rotate-slow: rotate-slow 18s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes rotate-slow {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-paper font-sans lowercase antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    @apply bg-paper text-ink;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #f2f2ef;
+  }
+
+  @media (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(to right, rgb(242 242 239 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(242 242 239 / 0.05) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .bg-grid-dark {
+    background-image: linear-gradient(to right, rgb(10 10 10 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 10 10 / 0.05) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .footer-giant {
+    -webkit-text-stroke: 1.5px rgb(242 242 239 / 0.22);
+    color: transparent;
+    transition: color 0.6s ease, -webkit-text-stroke-color 0.6s ease;
+  }
+
+  .footer-giant:hover {
+    color: #f2f2ef;
+    -webkit-text-stroke-color: transparent;
+  }
+}
